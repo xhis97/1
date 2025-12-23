@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, memo, useRef, useMemo } from 'react';
 import { FreeNoticeModal } from './FreeNoticeModal';
+import { Sidebar } from '@/components/Sidebar';
 import { countries, CountryConfig } from '@/lib/countryData';
 import {
   generateName,
@@ -399,22 +400,25 @@ export default function GlassStylePage() {
       
       {/* 免费提示弹窗 */}
       <FreeNoticeModal />
-      
+
       {/* 背景层 */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81]">
-        <img 
-          src="https://loliapi.com/acg/" 
-          alt="background" 
+        <img
+          src="https://loliapi.com/acg/"
+          alt="background"
           className={`w-full h-full object-cover transition-opacity duration-1000 ${bgLoaded ? 'opacity-100' : 'opacity-0'}`}
           loading="eager"
           onLoad={() => setBgLoaded(true)}
         />
       </div>
-      
+
+      {/* 侧边栏 */}
+      <Sidebar />
+
       {/* 沉浸模式恢复层 */}
       {isImmersive && (
-        <div 
-          className="fixed inset-0 z-30 cursor-pointer touch-manipulation" 
+        <div
+          className="fixed inset-0 z-30 cursor-pointer touch-manipulation"
           onClick={() => setIsImmersive(false)}
         />
       )}
@@ -433,8 +437,8 @@ export default function GlassStylePage() {
             脸书小助手
           </h1>
           
-          <div 
-            className={`flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-black/40 border border-white/20 shadow-lg transition-all duration-500 ${
+          <div
+            className={`flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-black/40 border border-white/20 shadow-lg mr-12 transition-all duration-500 ${
               isImmersive ? 'opacity-0 translate-x-10 pointer-events-none' : 'opacity-100 translate-x-0'
             }`}
           >
